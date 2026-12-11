@@ -5,7 +5,7 @@ window.TVSound = (function () {
   'use strict';
   var ac = null, master, mech, spk, noiseBuf;
   var hissG, toneO, toneG, buzzG, whineO, whineG;
-  var muted = false, volume = 0.55, lastBlip = 0;
+  var muted = false, volume = 0.25, lastBlip = 0;
 
   function init() {
     if (ac) { if (ac.state === 'suspended') ac.resume(); return; }

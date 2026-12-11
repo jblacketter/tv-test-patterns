@@ -242,7 +242,7 @@
   $('normal').addEventListener('click', resetPicture);
 
   var volumeKnob = Knob($('knob-volume'), {
-    min: 0, max: 1, value: 0.55,
+    min: 0, max: 1, value: 0.25,
     say: function (v) { return Math.round(v * 100) + ' percent'; },
     onChange: function (v) {
       Sound.setVolume(v);
