@@ -27,6 +27,10 @@ Then open http://127.0.0.1:8765/. There is no build step and no dependency. The 
 
 Press NORMAL to put every control back to center. Double-click ADJUST to center just that one. The keys do the same thing whichever knob has focus.
 
+## Phones
+
+Held upright on a phone, every set is restacked into one column: the screen on top, the controls in two rows under it, then the speaker. The knobs come out nearly twice the size they would be if the wide layout were simply shrunk. The space-age sphere keeps its round shape, so its controls stay small; turn the phone sideways or pick another set for bigger knobs. Full screen works in both orientations.
+
 ## Sets
 
 "Pick a set" under the television swaps the cabinet. The picture, the sound and the controls are the same in every set, and the choice is remembered in the browser.

@@ -37,10 +37,11 @@ body {
 
 .tv {
   /* Fit the window: as wide as it allows, or as tall as 80% of it, whichever is smaller.
-     --h is the set's height in em (see sets.css). */
+     --w and --h are the set's width and height in em (see sets.css). */
+  --w: 100;
   --h: 77.4;
-  font-size: min(0.96vw, calc(80vh / var(--h)));
-  width: 100em;
+  font-size: min(calc(96vw / var(--w)), calc(80vh / var(--h)));
+  width: calc(var(--w) * 1em);
   padding-top: 8em;
   position: relative;
   user-select: none;
@@ -296,7 +297,15 @@ body.full .fs-toggle { position: fixed; top: 8px; right: 10px; z-index: 5; margi
   body.full .fs-toggle .long { display: none; }
 }
 
+/* Upright on a phone the antenna reaches the right corner, so the button moves left. */
+@media (orientation: portrait) and (max-width: 700px) {
+  body:not(.full) .fs-toggle { align-self: flex-start; }
+}
+
 /* Only the set is left, as large as the window can show it. */
 body.full .listing, body.full .sets, body.full .help { display: none; }
 body.full .room { min-height: 100vh; min-height: 100dvh; justify-content: center; padding: 0; }
-body.full .tv { font-size: min(0.97vw, calc(96vh / var(--h))); font-size: min(0.97vw, calc(96dvh / var(--h))); }
+body.full .tv {
+  font-size: min(calc(95vw / var(--w)), calc(96vh / var(--h)));
+  font-size: min(calc(95vw / var(--w)), calc(96dvh / var(--h)));
+}
