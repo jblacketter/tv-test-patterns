@@ -266,10 +266,51 @@
   }
   powerBtn.addEventListener('click', togglePower);
 
+  /* ---------- full screen ---------- */
+
+  /* body.full does the work: it hides everything but the set and lets it fill the window.
+     The browser's own full screen is asked for on top of that, and is optional (an iPhone
+     refuses it), so the mode still works without it. */
+  var fsBtn = $('fs-toggle');
+
+  function nativeFull() { return document.fullscreenElement || document.webkitFullscreenElement; }
+
+  function setFull(on) {
+    document.body.classList.toggle('full', on);
+    fsBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    fsBtn.innerHTML = on ? 'Exit<span class="long"> full screen</span>' : 'Full screen';
+    if (on) window.scrollTo(0, 0);
+  }
+
+  function toggleFull() {
+    var on = !document.body.classList.contains('full');
+    setFull(on);
+    var el = document.documentElement;
+    try {
+      if (on) {
+        var req = el.requestFullscreen || el.webkitRequestFullscreen;
+        var p = req && req.call(el);
+        if (p && p.catch) p.catch(function () { /* refused: the window-sized mode is enough */ });
+      } else if (nativeFull()) {
+        (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      }
+    } catch (err) { /* same: carry on without the browser's full screen */ }
+  }
+  fsBtn.addEventListener('click', toggleFull);
+
+  /* Esc in the browser's full screen never reaches keydown, so follow the browser out. */
+  function onNativeChange() {
+    if (!nativeFull() && document.body.classList.contains('full')) setFull(false);
+  }
+  document.addEventListener('fullscreenchange', onNativeChange);
+  document.addEventListener('webkitfullscreenchange', onNativeChange);
+
   document.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     var k = e.key;
     if (k === 'p' || k === 'P') togglePower();
+    else if (k === 'f' || k === 'F') toggleFull();
+    else if (k === 'Escape' && document.body.classList.contains('full')) toggleFull();
     else if (k === 'ArrowUp') channelDial.step(1);
     else if (k === 'ArrowDown') channelDial.step(-1);
     else if (k === 'ArrowRight') pictureDial.step(1);
