@@ -324,6 +324,50 @@
 .tv[data-set="mediterranean"] .legs { height: 3.4em; padding: 0 2.5em; }
 .tv[data-set="mediterranean"] .legs i { width: 9em; clip-path: none; border-radius: 0 0 2.4em 2.4em; }
 
+/* ---------- phones held upright ---------- */
+
+/* Every set is restacked into one narrow column: screen, then the controls in two rows,
+   then the speaker. The set is 60em wide instead of 100em, so one em is much larger and
+   the knobs are big enough for a thumb. The sphere keeps its shape and only loses its margins.
+   --h here is each set's height in this layout; measure it the same way as above. */
+@media (orientation: portrait) and (max-width: 700px) {
+  .tv[data-set] { --w: 60; --h: 106.4; --f: 1.1; --nk: 1; --lk: 1; --pk: 1; }
+  .tv[data-set="lowboy"] { --h: 109.7; }
+  .tv[data-set="portable"] { --h: 104.4; }
+  .tv[data-set="roundtube"] { --h: 103.4; }
+  .tv[data-set="danish"] { --h: 102.9; }
+  .tv[data-set="cube"] { --h: 96.5; }
+  .tv[data-set="kitchen"] { --h: 104.3; }
+  .tv[data-set="mediterranean"] { --h: 109.8; }
+  .tv[data-set="sphere"] { --w: 82; --h: 93.8; --f: .78; --nk: 1.15; --pk: .9; }
+
+  .tv:not([data-set="sphere"]) .cabinet {
+    width: auto; margin: 0;
+    grid-template-columns: 1fr; grid-template-rows: auto; gap: 1.5em;
+  }
+  .tv:not([data-set="sphere"]) :is(.screen-bay, .panel, .grille) { grid-column: 1; grid-row: auto; }
+  .tv:not([data-set="sphere"]) .panel {
+    flex-direction: row; flex-wrap: wrap; justify-content: space-evenly; align-items: center;
+    row-gap: 1.2em; padding: 1.6em 1em 1.4em;
+  }
+  .tv:not([data-set="sphere"]) .small-row { flex-basis: 100%; justify-content: center; gap: 4em; }
+  .tv:not([data-set="sphere"]) .grille { height: 6.5em; }
+  .tv:is([data-set="roundtube"], [data-set="danish"]) .grille { height: 3.4em; }
+  .tv:not([data-set="sphere"]) .legs { width: auto; margin: 0; }
+
+  /* speaker panels that were tall are strips here, so their badges sit in the middle */
+  .tv:is([data-set="lowboy"], [data-set="kitchen"], [data-set="mediterranean"]) .badge {
+    top: 50%; bottom: auto; transform: translate(-50%, -50%); font-size: .8em;
+  }
+  .tv[data-set="kitchen"] .grille .slats { inset: 1em; }
+
+  /* the cube keeps its controls on top */
+  .tv[data-set="cube"] .panel { grid-row: 1; }
+  .tv[data-set="cube"] .screen-bay { grid-row: 2; }
+  /* the Mediterranean console keeps its doors at the foot */
+  .tv[data-set="mediterranean"] .cabinet::after { grid-column: 1; grid-row: auto; height: 7em; }
+}
+
 /* ---------- the picker ---------- */
 
 .sets { width: min(100%, 760px); margin-top: 18px; }
