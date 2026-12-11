@@ -1,0 +1,372 @@
+/* Cabinet skins. Each one restyles the same markup through .tv[data-set="..."].
+   --scale shrinks a whole set so tall ones still fit the window.
+   --f shrinks the control panel; label sizes are divided by it so they stay readable. */
+
+.handle { display: none; }
+
+.tv .panel { font-size: calc(1em * var(--f, 1)); }
+.tv .dial .lbl { font-size: calc(1.3em / var(--f, 1) * var(--lk, 1)); }
+.tv .dial-picture .lbl { font-size: calc(1.02em / var(--f, 1) * var(--pk, 1)); }
+.tv .name { font-size: calc(1.15em * var(--nk, 1)); }
+.tv .small-row .name { font-size: calc(.92em * var(--nk, 1)); }
+
+/* shared: control panel laid out as a strip */
+.tv:is([data-set="roundtube"], [data-set="sphere"], [data-set="cube"]) .panel {
+  flex-direction: row; justify-content: space-evenly; align-items: center;
+  padding: 1.4em 2em;
+}
+
+/* shared: no speaker strip, only the maker's badge */
+.tv:is([data-set="roundtube"], [data-set="danish"]) .grille {
+  background: none; box-shadow: none; overflow: visible; height: 3.4em;
+}
+.tv:is([data-set="roundtube"], [data-set="danish"]) .grille .slats { display: none; }
+.tv:is([data-set="roundtube"], [data-set="danish"]) .badge {
+  right: auto; left: 50%; transform: translate(-50%, -50%); font-size: .62em; white-space: nowrap;
+}
+
+/* shared: badge sits at the foot of a tall speaker panel */
+.tv:is([data-set="lowboy"], [data-set="kitchen"], [data-set="mediterranean"]) .badge {
+  right: auto; left: 50%; top: auto; bottom: 1.6em; transform: translateX(-50%);
+  font-size: .58em; white-space: nowrap;
+}
+
+/* shared: dark lettering for light control panels */
+.tv:is([data-set="portable"], [data-set="cube"], [data-set="kitchen"]) .name { color: var(--ink); }
+.tv:is([data-set="portable"], [data-set="cube"], [data-set="kitchen"]) .dial .lbl { color: var(--ink); }
+.tv:is([data-set="portable"], [data-set="cube"], [data-set="kitchen"]) .dial .lbl.on,
+.tv:is([data-set="portable"], [data-set="cube"], [data-set="kitchen"]) .name .what {
+  color: var(--hot); text-shadow: none;
+}
+
+/* shared: carry handle */
+.tv:is([data-set="portable"], [data-set="kitchen"]) .handle {
+  display: block; position: absolute; left: 50%; top: 2.4em;
+  width: 36em; height: 7em; margin-left: -18em;
+  border: 1.2em solid var(--handle); border-bottom: 0; border-radius: 3.4em 3.4em 0 0;
+  box-shadow: inset 0 .3em .3em rgba(255, 255, 255, .35), 0 -.1em .4em rgba(0, 0, 0, .5);
+}
+.tv:is([data-set="portable"], [data-set="kitchen"]) .antenna { left: 80%; }
+
+/* shared: pedestal instead of legs */
+.tv:is([data-set="danish"], [data-set="sphere"]) .legs {
+  flex-direction: column; align-items: center; justify-content: flex-start; padding: 0; height: auto;
+}
+.tv:is([data-set="danish"], [data-set="sphere"]) .legs i { clip-path: none; }
+
+/* ---------- 1. lowboy console, mid 60s ---------- */
+
+.tv[data-set="lowboy"] { padding-top: 3em; --f: .74; --nk: 1.15; --pk: .9; --wood-1: #8a5830; --wood-2: #6a3f1e; --wood-3: #4d2c13; }
+.tv[data-set="lowboy"] .antenna { display: none; }
+.tv[data-set="lowboy"] .cabinet {
+  grid-template-columns: 19em 1fr 19em; grid-template-rows: auto;
+  gap: 2em; padding: 3.4em 2.6em 2.6em; border-radius: .5em;
+}
+.tv[data-set="lowboy"] .cabinet::before {
+  content: ""; position: absolute; left: -1.2em; right: -1.2em; top: -.3em; height: 1.9em;
+  border-radius: .4em;
+  background: linear-gradient(180deg, #a06a3c, #5e3619);
+  box-shadow: 0 .4em .6em rgba(0, 0, 0, .5);
+}
+.tv[data-set="lowboy"] .grille {
+  grid-column: 1; grid-row: 1; border-radius: .4em;
+  background: #2a2216; box-shadow: inset 0 0 0 .5em #5a371a, inset 0 0 1.4em #000;
+}
+.tv[data-set="lowboy"] .grille .slats {
+  inset: .5em; opacity: 1;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .28) 0 .12em, transparent .12em .4em),
+    repeating-linear-gradient(90deg, rgba(60, 40, 10, .4) 0 .12em, transparent .12em .4em),
+    linear-gradient(160deg, #c9b07a, #9b8350);
+}
+.tv[data-set="lowboy"] .screen-bay { grid-column: 2; grid-row: 1; border-radius: .6em; }
+.tv[data-set="lowboy"] .panel { grid-column: 3; grid-row: 1; border-radius: .5em; }
+.tv[data-set="lowboy"] .legs { height: 11em; padding: 0 5em; }
+.tv[data-set="lowboy"] .legs i { width: 3.2em; clip-path: polygon(0 0, 100% 0, 66% 100%, 34% 100%); }
+.tv[data-set="lowboy"] .legs i:first-child { transform: skewX(7deg); transform-origin: 50% 0; }
+.tv[data-set="lowboy"] .legs i:last-child { transform: skewX(-7deg); transform-origin: 50% 0; }
+
+/* ---------- 2. two-tone metal portable, early 60s ---------- */
+
+.tv[data-set="portable"] { --f: .9; --ink: #24514d; --hot: #c2410c; --handle: #e9e2cc; }
+.tv[data-set="portable"] .cabinet {
+  grid-template-columns: 1fr 24em; grid-template-rows: auto 5em;
+  gap: 1.6em 1.8em; padding: 2.6em; border-radius: 5.5em 5.5em 3.4em 3.4em;
+  background: linear-gradient(175deg, #55c7bd, #36a59c 45%, #1f7f78);
+  box-shadow:
+    inset 0 .5em .7em rgba(255, 255, 255, .35),
+    inset 0 -.8em 1.4em rgba(0, 0, 0, .35),
+    0 3em 5em rgba(0, 0, 0, .65);
+}
+.tv[data-set="portable"] .screen-bay {
+  border-radius: 3.6em; background: linear-gradient(170deg, #f4eedb, #d6cdb2);
+  box-shadow: inset 0 0 .8em rgba(0, 0, 0, .35), 0 .2em .4em rgba(0, 0, 0, .4);
+}
+.tv[data-set="portable"] .bezel {
+  background: linear-gradient(145deg, #f3e3a8, #a98c3c 38%, #f6ecc0 58%, #8a7230);
+}
+.tv[data-set="portable"] .panel {
+  border-radius: 3.4em 3.4em 1.4em 1.4em;
+  background: linear-gradient(170deg, #f4eedb, #d6cdb2);
+  box-shadow: inset 0 0 .8em rgba(0, 0, 0, .35), 0 .2em .4em rgba(0, 0, 0, .4);
+}
+.tv[data-set="portable"] .grille {
+  border-radius: 1.4em 1.4em 2.2em 2.2em;
+  background: linear-gradient(170deg, #f4eedb, #d6cdb2);
+  box-shadow: inset 0 0 .8em rgba(0, 0, 0, .35);
+}
+.tv[data-set="portable"] .grille .slats {
+  opacity: .8;
+  background: radial-gradient(circle, #3b3528 0 .22em, transparent .26em) 0 0 / .9em .9em;
+}
+.tv[data-set="portable"] .badge { background: linear-gradient(180deg, #55c7bd, #2c9189); color: #0d2f2c; }
+.tv[data-set="portable"] .legs { height: 1.5em; padding: 0 12em; }
+.tv[data-set="portable"] .legs i {
+  width: 8em; clip-path: none; border-radius: 0 0 .7em .7em; background: #15110d;
+}
+
+/* ---------- 3. rounded-tube tabletop, early 60s ---------- */
+
+.tv[data-set="roundtube"] { --scale: .82; --f: .88; --nk: 1.1; --lk: 1; --pk: .92; --wood-1: #dcbb82; --wood-2: #c19a5e; --wood-3: #a67f45; }
+.tv[data-set="roundtube"] .cabinet {
+  width: 72em; margin: 0 auto;
+  grid-template-columns: 1fr; grid-template-rows: auto auto auto;
+  gap: 1.2em; padding: 2.4em; border-radius: 2.6em;
+}
+.tv[data-set="roundtube"] .screen-bay {
+  padding: 2.4em; border-radius: 3.4em;
+  background: linear-gradient(145deg, #d9b965, #8c6d2c 40%, #ecd690 60%, #8a6a2a);
+  box-shadow: inset 0 0 1em rgba(0, 0, 0, .55);
+}
+.tv[data-set="roundtube"] .bezel { padding: .9em; border-radius: 42% / 46%; background: #17120d; }
+.tv[data-set="roundtube"] .tube { border-radius: 41% / 45%; }
+.tv[data-set="roundtube"] .panel {
+  background: linear-gradient(180deg, #3b2c1a, #20170c);
+  box-shadow: inset 0 0 1.2em #000, inset 0 0 0 .2em rgba(217, 185, 101, .55);
+}
+.tv[data-set="roundtube"] .legs { width: 72em; margin: 0 auto; padding: 0 5em; }
+.tv[data-set="roundtube"] .badge { background: linear-gradient(180deg, #ecd690, #a98c3c); }
+
+/* ---------- 4. Danish modern, mid 60s ---------- */
+
+.tv[data-set="danish"] { padding-top: 3em; --f: .6; --nk: 1.3; --lk: .9; --pk: .78; --wood-1: #b5723f; --wood-2: #96572c; --wood-3: #7c4521; }
+.tv[data-set="danish"] .antenna { display: none; }
+.tv[data-set="danish"] .cabinet {
+  width: 88em; margin: 0 auto;
+  grid-template-columns: 1fr 16em; grid-template-rows: 1fr auto;
+  gap: .6em 1.4em; padding: 1.8em; border-radius: .5em;
+  box-shadow: inset 0 .2em .25em rgba(255, 225, 185, .3), inset 0 -.3em .6em rgba(0, 0, 0, .35), 0 3em 5em rgba(0, 0, 0, .6);
+}
+.tv[data-set="danish"] .screen-bay { grid-column: 1; grid-row: 1 / 3; padding: .9em; border-radius: .4em; background: #0b0b0b; }
+.tv[data-set="danish"] .bezel { padding: .7em; background: #1c1c1c; box-shadow: inset 0 0 .4em #000; }
+.tv[data-set="danish"] .panel {
+  grid-column: 2; grid-row: 1; justify-content: space-evenly;
+  border-radius: .4em; background: #0d0d0d; box-shadow: inset 0 0 1em #000;
+}
+.tv[data-set="danish"] .grille { grid-column: 2; grid-row: 2; }
+.tv[data-set="danish"] .badge { background: linear-gradient(180deg, #e9e9e9, #9a9a9a); color: #111; }
+.tv[data-set="danish"] .legs i:first-child {
+  width: 7em; height: 7em;
+  background: linear-gradient(90deg, var(--wood-3), var(--wood-1), var(--wood-3));
+}
+.tv[data-set="danish"] .legs i:last-child {
+  width: 46em; height: 2.2em; border-radius: 50% 50% .4em .4em / 100% 100% .4em .4em;
+  background: linear-gradient(180deg, var(--wood-1), var(--wood-3));
+  box-shadow: 0 1em 1.6em rgba(0, 0, 0, .6);
+}
+
+/* ---------- 5. space-age sphere, late 60s ---------- */
+
+.tv[data-set="sphere"] { padding-top: 2em; --scale: .82; --f: .78; --nk: 1.15; --lk: 1; --pk: .9; }
+.tv[data-set="sphere"] .antenna { display: none; }
+.tv[data-set="sphere"] .cabinet {
+  width: 80em; height: 80em; margin: 0 auto; padding: 0; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6em;
+  background: radial-gradient(circle at 34% 22%, #ffffff, #ecebe6 42%, #bdb9ae 88%);
+  box-shadow: inset 0 -2.5em 4em rgba(0, 0, 0, .28), 0 3em 5em rgba(0, 0, 0, .65);
+}
+.tv[data-set="sphere"] .cabinet::before {
+  content: ""; position: absolute; left: 7%; right: 7%; top: 9%; bottom: 9%;
+  border-radius: 34% / 33%;
+  background: radial-gradient(ellipse at 40% 30%, #33291f, #0d0a08 75%);
+  box-shadow: inset 0 0 3em #000, 0 0 0 .7em #ff6a1a, 0 0 0 1.1em rgba(0, 0, 0, .25);
+}
+.tv[data-set="sphere"] .screen-bay {
+  position: relative; width: 46em; padding: .8em; background: none; box-shadow: none;
+}
+.tv[data-set="sphere"] .bezel { padding: .8em; background: linear-gradient(145deg, #444, #151515); }
+.tv[data-set="sphere"] .panel {
+  position: relative; width: 70em; padding: .4em 1em;
+  background: none; box-shadow: none;
+}
+.tv[data-set="sphere"] .knob .pointer, .tv[data-set="sphere"] .pointer { background: #ff6a1a; }
+.tv[data-set="sphere"] .grille { display: none; }
+.tv[data-set="sphere"] .legs { margin-top: -1.2em; }
+.tv[data-set="sphere"] .legs i:first-child {
+  width: 7em; height: 9em;
+  background: linear-gradient(90deg, #6f6f6f, #f7f7f7 35%, #a8a8a8 60%, #555);
+}
+.tv[data-set="sphere"] .legs i:last-child {
+  width: 46em; height: 4em; border-radius: 50%;
+  background: radial-gradient(ellipse at 40% 25%, #ffffff, #d7d4cc 55%, #9f9b90);
+  box-shadow: 0 1.2em 2em rgba(0, 0, 0, .65);
+}
+
+/* ---------- 6. plastic cube portable, early 70s ---------- */
+
+.tv[data-set="cube"] { --scale: .82; --f: .9; --nk: 1.1; --lk: 1; --pk: .92; --ink: #3a3a3a; --hot: #e2520a; }
+.tv[data-set="cube"] .cabinet {
+  width: 76em; margin: 0 auto;
+  grid-template-columns: 1fr; grid-template-rows: auto auto;
+  gap: 1.3em; padding: 2.6em; border-radius: 7em;
+  background: linear-gradient(160deg, #ff9a3d, #f47216 45%, #c8500a);
+  box-shadow:
+    inset 0 .7em 1.2em rgba(255, 255, 255, .4),
+    inset 0 -1.2em 2.2em rgba(0, 0, 0, .3),
+    0 3em 5em rgba(0, 0, 0, .65);
+}
+.tv[data-set="cube"] .panel {
+  grid-row: 1; border-radius: 7em 7em 2.4em 2.4em;
+  background: linear-gradient(180deg, #fbfbfb, #d6d6d6);
+  box-shadow: inset 0 0 .8em rgba(0, 0, 0, .35), 0 0 0 .25em rgba(255, 255, 255, .5);
+}
+.tv[data-set="cube"] .screen-bay { grid-row: 2; border-radius: 1.6em 1.6em 4.8em 4.8em; background: #101010; }
+.tv[data-set="cube"] .bezel { background: linear-gradient(145deg, #ffffff, #9a9a9a 38%, #f4f4f4 58%, #777); }
+.tv[data-set="cube"] .grille { display: none; }
+.tv[data-set="cube"] .legs { width: 76em; margin: 0 auto; height: 1.6em; padding: 0 9em; }
+.tv[data-set="cube"] .legs i {
+  width: 7em; clip-path: none; border-radius: 0 0 .8em .8em;
+  background: linear-gradient(90deg, #777, #f1f1f1, #777);
+}
+
+/* ---------- 7. kitchen portable, mid 70s ---------- */
+
+.tv[data-set="kitchen"] { --scale: .94; --f: .56; --nk: 1.35; --lk: .9; --pk: .76; --ink: #33381a; --hot: #b8400b; --handle: #c9cf86; }
+.tv[data-set="kitchen"] .cabinet {
+  width: 88em; margin: 0 auto;
+  grid-template-columns: 1fr 21em; grid-template-rows: 13em 1fr;
+  gap: 1.3em 1.8em; padding: 2.4em; border-radius: 4.2em;
+  background: linear-gradient(170deg, #a7ad55, #848b3a 50%, #626a28);
+  box-shadow:
+    inset 0 .6em 1em rgba(255, 255, 255, .3),
+    inset 0 -1em 2em rgba(0, 0, 0, .32),
+    0 3em 5em rgba(0, 0, 0, .65);
+}
+.tv[data-set="kitchen"] .screen-bay { grid-column: 1; grid-row: 1 / 3; border-radius: 3em; }
+.tv[data-set="kitchen"] .grille {
+  grid-column: 2; grid-row: 1; border-radius: 2.4em 2.4em 1em 1em;
+  background: #efe9cf; box-shadow: inset 0 0 .8em rgba(0, 0, 0, .4);
+}
+.tv[data-set="kitchen"] .grille .slats {
+  inset: 1.2em 1.2em 4.6em; opacity: .85;
+  background: radial-gradient(circle, #2b2a1c 0 .3em, transparent .34em) 0 0 / 1.15em 1.15em;
+}
+.tv[data-set="kitchen"] .badge { bottom: .9em; background: linear-gradient(180deg, #a7ad55, #6f7730); color: #1c200b; }
+.tv[data-set="kitchen"] .panel {
+  grid-column: 2; grid-row: 2; justify-content: space-evenly;
+  border-radius: 1.8em 1.8em 4.6em 4.6em;
+  background: linear-gradient(180deg, #f3eed6, #d5ceb0);
+  box-shadow: inset 0 0 .8em rgba(0, 0, 0, .4);
+}
+.tv[data-set="kitchen"] .legs { width: 88em; margin: 0 auto; height: 1.5em; padding: 0 9em; }
+.tv[data-set="kitchen"] .legs i { width: 7em; clip-path: none; border-radius: 0 0 .7em .7em; background: #15110d; }
+
+/* ---------- 8. Mediterranean console, mid 70s ---------- */
+
+.tv[data-set="mediterranean"] { padding-top: 2.6em; --f: .72; --nk: 1.15; --pk: .9; --wood-1: #4d2e17; --wood-2: #351b0c; --wood-3: #241006; --brass: #c9a24a; }
+.tv[data-set="mediterranean"] .antenna { display: none; }
+.tv[data-set="mediterranean"] .cabinet {
+  grid-template-columns: 17em 1fr 19em; grid-template-rows: auto 7em;
+  gap: 1.6em; padding: 3.6em 2.6em 2em; border-radius: .4em;
+}
+.tv[data-set="mediterranean"] .cabinet::before {
+  content: ""; position: absolute; left: -1.4em; right: -1.4em; top: -.4em; height: 2.3em;
+  border-radius: .3em .3em 1em 1em;
+  background: linear-gradient(180deg, #5d3a1f, #2a1408);
+  box-shadow: 0 .5em .7em rgba(0, 0, 0, .6), inset 0 -.25em 0 rgba(201, 162, 74, .35);
+}
+.tv[data-set="mediterranean"] .cabinet::after {
+  content: ""; grid-column: 1 / -1; grid-row: 2; border-radius: .3em;
+  background:
+    radial-gradient(circle at 25% 50%, #f1d78a 0 .5em, var(--brass) .55em 1em, #6a4f17 1.05em 1.2em, transparent 1.25em),
+    radial-gradient(circle at 75% 50%, #f1d78a 0 .5em, var(--brass) .55em 1em, #6a4f17 1.05em 1.2em, transparent 1.25em),
+    linear-gradient(90deg, transparent calc(50% - .15em), #1a0b04 calc(50% - .15em) calc(50% + .15em), transparent calc(50% + .15em)),
+    linear-gradient(180deg, #44260f, #2a1408);
+  box-shadow: inset 0 0 0 .5em #2a1408, inset 0 0 0 .75em rgba(201, 162, 74, .3), inset 0 0 1.6em #000;
+}
+.tv[data-set="mediterranean"] .grille {
+  grid-column: 1; grid-row: 1; border-radius: .3em;
+  background: #1c0d05;
+  box-shadow: inset 0 0 0 .6em #3a1f0e, inset 0 0 0 .85em rgba(201, 162, 74, .35), inset 0 0 1.4em #000;
+}
+.tv[data-set="mediterranean"] .grille .slats {
+  inset: 1.3em; opacity: 1;
+  background:
+    repeating-linear-gradient(45deg, #5a3519 0 .45em, transparent .45em 2.6em),
+    repeating-linear-gradient(-45deg, #5a3519 0 .45em, transparent .45em 2.6em),
+    linear-gradient(160deg, #8d7440, #5d4a24);
+}
+.tv[data-set="mediterranean"] .badge { background: linear-gradient(180deg, #f1d78a, #a9832f); }
+.tv[data-set="mediterranean"] .screen-bay { grid-column: 2; grid-row: 1; border-radius: .5em; }
+.tv[data-set="mediterranean"] .bezel { background: linear-gradient(145deg, #e9cf86, #8a6a25 38%, #f3e0a2 58%, #765819); }
+.tv[data-set="mediterranean"] .panel {
+  grid-column: 3; grid-row: 1; border-radius: .3em;
+  box-shadow: inset 0 0 1.2em #000, inset 0 0 0 .3em rgba(201, 162, 74, .55);
+}
+.tv[data-set="mediterranean"] .dial-channel .cap {
+  background:
+    radial-gradient(circle, #f1d78a 0 22%, #6a4f17 23% 27%, transparent 28%),
+    repeating-conic-gradient(#8a6a25 0 7.5deg, #c9a24a 7.5deg 15deg);
+}
+.tv[data-set="mediterranean"] .legs { height: 3.4em; padding: 0 2.5em; }
+.tv[data-set="mediterranean"] .legs i { width: 9em; clip-path: none; border-radius: 0 0 2.4em 2.4em; }
+
+/* ---------- the picker ---------- */
+
+.sets { width: min(100%, 760px); margin-top: 18px; }
+.sets summary {
+  display: flex; align-items: baseline; gap: 12px; padding: 8px 12px; cursor: pointer; list-style: none;
+  border: 1px solid rgba(234, 223, 191, .22); border-radius: 6px; background: rgba(255, 235, 200, .06);
+}
+.sets summary::-webkit-details-marker { display: none; }
+.sets summary::before { content: "\25B8"; color: var(--amber); }
+.sets[open] summary::before { content: "\25BE"; }
+.sets summary:hover { background: rgba(255, 235, 200, .12); }
+.sets summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.sets-title { font: 700 13px var(--ui); letter-spacing: .2em; text-transform: uppercase; color: #b8ab87; }
+.sets-now { font-size: 13px; color: var(--cream); }
+.sets[open] .set-list { margin-top: 8px; }
+.set-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.set {
+  display: grid; grid-template-columns: 44px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center;
+  padding: 8px 10px; text-align: left; cursor: pointer;
+  font: 13px var(--ui); color: var(--cream);
+  background: rgba(255, 235, 200, .06); border: 1px solid rgba(234, 223, 191, .22); border-radius: 6px;
+}
+.set:hover { background: rgba(255, 235, 200, .12); }
+.set:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.set[aria-pressed="true"] { border-color: var(--amber); background: rgba(255, 179, 71, .14); }
+.set span { align-self: end; line-height: 1.2; }
+.set small { grid-column: 2; align-self: start; font-size: 11px; letter-spacing: .08em; color: #a89c7c; }
+.thumb {
+  grid-row: 1 / 3; position: relative; width: 44px; height: 34px;
+  border-radius: var(--r, 5px); background: var(--c, #6d4121);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .3), 0 2px 4px rgba(0, 0, 0, .5);
+}
+.thumb::after {
+  content: ""; position: absolute; left: var(--sx, 5px); top: var(--sy, 5px); width: 24px; height: 19px;
+  border-radius: var(--sr, 5px); background: linear-gradient(160deg, #cfd6d0, #7f8a86);
+  box-shadow: inset 0 0 0 1.5px #111;
+}
+.thumb[data-set="saturday"] { --c: linear-gradient(#6d4121, #3a2110); }
+.thumb[data-set="lowboy"] { --c: linear-gradient(#8a5830, #4d2c13); --r: 2px; --sx: 10px; height: 26px; margin: 0 0 8px; --sy: 4px; }
+.thumb[data-set="lowboy"]::after { height: 17px; }
+.thumb[data-set="portable"] { --c: linear-gradient(#55c7bd, #1f7f78); --r: 10px 10px 6px 6px; }
+.thumb[data-set="roundtube"] { --c: linear-gradient(#dcbb82, #a67f45); --sr: 45%; --sx: 10px; }
+.thumb[data-set="danish"] { --c: linear-gradient(#b5723f, #7c4521); --r: 2px; --sx: 4px; }
+.thumb[data-set="sphere"] { --c: radial-gradient(circle at 35% 25%, #fff, #bdb9ae); --r: 50%; width: 36px; height: 36px; margin: 0 4px; --sx: 7px; --sy: 8px; }
+.thumb[data-set="sphere"]::after { width: 22px; height: 17px; }
+.thumb[data-set="cube"] { --c: linear-gradient(#ff9a3d, #c8500a); --r: 10px; width: 36px; margin: 0 4px; --sx: 6px; --sy: 9px; }
+.thumb[data-set="cube"]::after { height: 18px; }
+.thumb[data-set="kitchen"] { --c: linear-gradient(#a7ad55, #626a28); --r: 8px; }
+.thumb[data-set="mediterranean"] { --c: linear-gradient(#4d2e17, #241006); --r: 2px; --sx: 10px; }
