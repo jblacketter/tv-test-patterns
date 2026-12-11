@@ -40,6 +40,7 @@ body {
      --w and --h are the set's width and height in em (see sets.css). */
   --w: 100;
   --h: 77.4;
+  --x: 11.6;
   font-size: min(calc(96vw / var(--w)), calc(80vh / var(--h)));
   width: calc(var(--w) * 1em);
   padding-top: 8em;
@@ -290,11 +291,11 @@ kbd {
 }
 .fs-toggle:hover, .fs-toggle:focus-visible { opacity: 1; }
 .fs-toggle:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
-/* In full screen it floats in the corner, clear of the set on all but the tightest fits. */
-body.full .fs-toggle { position: fixed; top: 8px; right: 10px; z-index: 5; margin: 0; }
+/* In full screen the cabinet takes the whole window, so the button shrinks to "Exit" and
+   tucks into the corner, over the cabinet's rim at worst and never over a control. */
+body.full .fs-toggle { position: fixed; top: 6px; right: 6px; z-index: 5; margin: 0; padding: 4px 9px; }
 @media (max-width: 900px), (max-height: 500px) {
   body.full .fs-toggle { top: 4px; right: 4px; padding: 3px 7px; font-size: 10px; }
-  body.full .fs-toggle .long { display: none; }
 }
 
 /* Upright on a phone the antenna reaches the right corner, so the button moves left. */
@@ -305,7 +306,11 @@ body.full .fs-toggle { position: fixed; top: 8px; right: 10px; z-index: 5; margi
 /* Only the set is left, as large as the window can show it. */
 body.full .listing, body.full .sets, body.full .help { display: none; }
 body.full .room { min-height: 100vh; min-height: 100dvh; justify-content: center; padding: 0; }
-body.full .tv {
-  font-size: min(calc(95vw / var(--w)), calc(96vh / var(--h)));
-  font-size: min(calc(95vw / var(--w)), calc(96dvh / var(--h)));
+/* The antenna, the carry handle and the legs or pedestal go too, so the cabinet gets the
+   whole window. --x is the height they took up, in em (see sets.css). */
+body.full .tv :is(.antenna, .handle, .legs) { display: none; }
+body.full .tv[data-set] {
+  padding-top: 0;
+  font-size: min(calc(95vw / var(--w)), calc(96vh / (var(--h) - var(--x))));
+  font-size: min(calc(95vw / var(--w)), calc(96dvh / (var(--h) - var(--x))));
 }
