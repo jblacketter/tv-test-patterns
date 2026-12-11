@@ -278,7 +278,8 @@
   function setFull(on) {
     document.body.classList.toggle('full', on);
     fsBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    fsBtn.innerHTML = on ? 'Exit<span class="long"> full screen</span>' : 'Full screen';
+    fsBtn.textContent = on ? 'Exit' : 'Full screen';
+    fsBtn.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
     if (on) window.scrollTo(0, 0);
   }
 

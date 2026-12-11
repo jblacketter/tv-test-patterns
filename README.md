@@ -23,7 +23,7 @@ Then open http://127.0.0.1:8765/. There is no build step and no dependency. The 
 | NORMAL | Puts every picture control back to center | `N` |
 | VOLUME | Speaker level. Knob clicks stay audible | `-` `=` |
 | | Mute everything | `M` |
-| FULL SCREEN | Hides everything but the set and fills the screen with it. The button in the top right corner, or `Esc`, brings the page back | `F` |
+| FULL SCREEN | Hides everything but the cabinet (no antenna, handle, legs or pedestal) and fills the screen with it. The EXIT button in the top right corner, or `Esc`, brings the page back | `F` |
 
 Press NORMAL to put every control back to center. Double-click ADJUST to center just that one. The keys do the same thing whichever knob has focus.
 
